@@ -1,0 +1,33 @@
+name: Publish verified beta release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'release/*.zip'
+      - 'release/*.zip.sha256'
+      - '.github/workflows/publish-release.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd release
+          archive="$(find . -maxdepth 1 -type f -name 'MW5-Mod-Manager-v*.zip' -printf '%f\n' | sort -V | tail -1)"
+          [[ "$archive" =~ ^MW5-Mod-Manager-v[0-9]+\.[0-9]+\.[0-9]+\.zip$ ]]
+          sha256sum -c "$archive.sha256"
+          tag="${archive#MW5-Mod-Manager-}"
+          tag="${tag%.zip}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+            exit 0
+          fi
+          gh release create "$tag" "$archive" "$archive.sha256" --target "$GITHUB_SHA" --title "MW5 Mod Manager $tag (beta)" --notes-file ../RELEASE-NOTES.md --prerelease
