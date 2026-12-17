@@ -4,6 +4,20 @@
 
 A lightweight Windows utility for MechWarrior 5: Mercenaries (Steam, app 784080). Built by gamers, for gamers. Unofficial; not affiliated with Piranha Games or Steam.
 
+## Founding Design Philosophy
+
+- No always-online requirement.
+- No mandatory account.
+- No advertisements.
+- No subscriptions.
+- No telemetry.
+- No forced updates.
+- No paywalls.
+- No unnecessary startup delays.
+- **Integrity First**.
+
+**Just useful software that respects the player.**
+
 ## Features
 - Enable/disable mods and edit load order without running MW5.
 - Discover downloaded Steam Workshop mods without first launching MW5.
